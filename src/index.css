@@ -1,0 +1,125 @@
+/* Fonts: display + body */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Sora:wght@300;400;600;700&display=swap');
+
+:root {
+  /* Typography */
+  --font-sans: "Sora", system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  --font-display: "Space Grotesk", var(--font-sans);
+
+  /* Colors (dark default) */
+  --bg: #0b1220;            /* deep navy */
+  --text: #eef2ff;          /* bright, slightly bluish white */
+  --muted: #9aa6c6;
+  --accent: #8b5cf6;        /* violet */
+  --accent-2: #22d3ee;      /* cyan */
+
+  color-scheme: dark;
+  color: var(--text);
+  background-color: var(--bg);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --radius: 12px;
+  --ring: 0 0 0 4px color-mix(in oklab, var(--accent) 30%, transparent);
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+html {
+  font-family: var(--font-sans);
+}
+
+body {
+  margin: 0;
+  display: flex;
+  place-items: center;
+  min-width: 320px;
+  min-height: 100vh;
+  background: radial-gradient(1200px 800px at 20% -10%, rgba(139,92,246,0.12), transparent 60%),
+              radial-gradient(1000px 700px at 120% 20%, rgba(34,211,238,0.12), transparent 60%),
+              var(--bg);
+  color: var(--text);
+}
+
+a {
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+}
+a:hover {
+  color: color-mix(in oklab, var(--accent) 70%, white);
+  text-shadow: 0 0 12px color-mix(in oklab, var(--accent) 30%, transparent);
+}
+
+/* Headings: display font + subtle tracking */
+h1, h2, h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+/* Gradient headline utility (use on your <h1>) */
+.headline {
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: 0 0 28px rgba(34, 211, 238, 0.15);
+}
+
+/* Buttons */
+button {
+  border-radius: var(--radius);
+  border: 1px solid color-mix(in oklab, var(--accent) 35%, #ffffff20);
+  padding: 0.65em 1.2em;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: var(--font-sans);
+  background: linear-gradient(180deg, #151a2b, #0f1527);
+  color: var(--text);
+  cursor: pointer;
+  transition: transform .08s ease, box-shadow .2s ease, border-color .2s ease;
+  box-shadow: 0 6px 16px rgba(0,0,0,.35);
+}
+button:hover {
+  border-color: var(--accent);
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--accent) 40%, transparent),
+    0 10px 22px rgba(139, 92, 246, 0.18);
+  transform: translateY(-1px);
+}
+button:focus,
+button:focus-visible {
+  outline: none;
+  box-shadow: var(--ring);
+}
+
+/* Light theme override */
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --bg: #ffffff;
+    --text: #0f172a;      /* slate-900 */
+    --muted: #475569;
+    --accent: #7c3aed;    /* slightly deeper violet for light bg */
+    --accent-2: #0891b2;  /* teal */
+  }
+  body {
+    background: linear-gradient(180deg, #ffffff, #f8fafc 50%, #f1f5f9);
+  }
+  button {
+    background: #f8fafc;
+    border-color: #e2e8f0;
+    color: #0f172a;
+  }
+  button:hover {
+    border-color: var(--accent);
+    box-shadow:
+      0 0 0 1px color-mix(in oklab, var(--accent) 35%, transparent),
+      0 10px 22px rgba(124, 58, 237, 0.15);
+  }
+}
